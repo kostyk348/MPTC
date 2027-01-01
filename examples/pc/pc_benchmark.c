@@ -67,10 +67,6 @@ static q15_t naive_clamp(q15_t x, q15_t lo, q15_t hi) {
     return x;
 }
 
-static float naive_sin_taylor(float x) {
-    return x - x*x*x/6.0f + x*x*x*x*x/120.0f - x*x*x*x*x*x*x/5040.0f;
-}
-
 static float naive_gelu(float x) {
     return 0.5f * x * (1.0f + tanhf(0.7978845608f * (x + 0.044715f * x*x*x)));
 }
@@ -389,6 +385,7 @@ static void bench_sauvola(bench_result_t *r) {
     r->speedup = r->naive_us / r->mptc_us;
     r->name = "Sauvola binarize 128x128";
     r->notes = "Integral img O(1) vs sliding window O(W^2)";
+    (void)out2;
 }
 
 /* ------------------------------------------------------------------ */
