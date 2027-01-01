@@ -17,3 +17,17 @@ jobs:
           cmake --build build
       - name: Run tests
         run: ctest --test-dir build --output-on-failure
+
+  warnings:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        compiler: [gcc, clang]
+    env:
+      CC: ${{ matrix.compiler }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check the umbrella header and build the PC example
+        run: |
+          "$CC" -std=c99 -Wall -Wextra -Werror -Iinclude -x c -fsyntax-only include/mptc/mptc.h
+          "$CC" -std=c99 -Wall -Wextra -Werror -Iinclude src/*.c examples/pc/pc_benchmark.c -lm -o pc_benchmark

@@ -264,6 +264,9 @@ for MCU targets need a QEMU/oscilloscope run and are not claimed here.
 
 ## Building & integrating
 
+CI checks that the umbrella header, library and PC benchmark compile without warnings
+on GCC and Clang with `-std=c99 -Wall -Wextra -Werror`.
+
 ### Option A: CMake (PC benchmark + tests)
 
 ```bash
