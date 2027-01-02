@@ -1,27 +1,16 @@
-<div align="center">
+<!-- rig:header -->
+<p align="center"><img src="docs/banner.svg" alt="MPTC — Multi-Phase Ternary Computing library — branchless fixed-point C99 for" width="100%"></p>
 
-<img src="docs/banner.svg" alt="MPTC banner" width="1000">
+<p align="center"><img src="docs/badge-lang.svg" alt="Language: C"> <img src="docs/badge-license.svg" alt="License: Apache 2.0"></p>
+<!-- /rig:header -->
 
 # MPTC — Multi-Phase Ternary Computing Library
 
 ### Branchless, fixed-point, header-first C99 library for ultra-low-power embedded systems.
 
-[![CI](https://github.com/kostyk348/MPTC/actions/workflows/ci.yml/badge.svg)](https://github.com/kostyk348/MPTC/actions/workflows/ci.yml)
-[![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-blue.svg)](https://github.com/kostyk348/MPTC/blob/main/LICENSE)
-[![C](https://img.shields.io/badge/C-99-blue.svg)](https://en.wikipedia.org/wiki/C_(programming_language))
-[![Release](https://img.shields.io/github/v/release/kostyk348/MPTC?sort=semver&color=blue)](https://github.com/kostyk348/MPTC/releases)
-[![Last commit](https://img.shields.io/github/last-commit/kostyk348/MPTC?branch=main)](https://github.com/kostyk348/MPTC/commits/main)
-
-</div>
-
----
-
-
 MPTC is a portable implementation of the ideas from the *Multi-Phase Ternary Computing* paradigm — a temporal, wave-based computing model that eliminates branch-prediction penalties and minimizes switching activity. This library adapts those ideas into a practical C99 toolkit you can drop into any microcontroller project, from a 16 MHz ATmega to a 240 MHz ESP32, with the **same header API** and **zero dynamic allocations**.
 
 > **Philosophy.** Every routine in MPTC is (1) branchless or constant-time where it matters, (2) implemented in fixed-point Q15/Q31 so it works without an FPU, (3) portable across all mainstream MCUs, and (4) thoroughly commented so it can serve as a teaching artifact for the underlying paradigm.
-
----
 
 ## Table of Contents
 
@@ -34,8 +23,6 @@ MPTC is a portable implementation of the ideas from the *Multi-Phase Ternary Com
 7. [Building & integrating](#building--integrating)
 8. [References](#references)
 
----
-
 ## Why MPTC?
 
 Modern MCUs face a paradox: silicon is abundant but **energy is the bottleneck**. A Cortex-M0+ running at 48 MHz draws ~3 mA active, and roughly 30–40 % of that energy is spent on the ALU and instruction memory. The MPTC paradigm, originally proposed for next-generation 7-nm FinFET time-domain hardware, has three principles that translate cleanly into software for today's MCUs:
@@ -47,8 +34,6 @@ Modern MCUs face a paradox: silicon is abundant but **energy is the bottleneck**
 3. **Balanced ternary data.** One trit (≈1.58 bit) packs 3 trits into 5 bits and natively encodes {-1, 0, +1} — perfect for signed sensor deltas, sparse neural weights, and multi-valued logic without sign-magnitude gymnastics.
 
 The library is **not** a hardware emulator. It is the *algorithmic essence* of MPTC, recast as practical C99 routines you can use today.
-
----
 
 ## Modules
 
@@ -72,8 +57,6 @@ All modules are **independent** — you can include just one and ignore the rest
 | 3×3 median filter | `bitonic_q15_median9` | [`examples/esp32_demo/src/main.cpp`](examples/esp32_demo/src/main.cpp) (`showcase_bitonic`), [`examples/pc/pc_benchmark.c`](examples/pc/pc_benchmark.c) |
 | Sauvola adaptive threshold | `integral_q15_sauvola_full` (or `integral_q15_build` + `integral_q15_sauvola`) | [`examples/esp32_demo/src/main.cpp`](examples/esp32_demo/src/main.cpp) (`showcase_integral_img`), [`examples/pc/pc_benchmark.c`](examples/pc/pc_benchmark.c) |
 | TinyML activation (GELU / tanh) | `sint_q15_gelu`, `sint_q15_tanh_rat` | [`examples/esp32_demo/src/main.cpp`](examples/esp32_demo/src/main.cpp) (`showcase_sintmath`), [`examples/pc/pc_benchmark.c`](examples/pc/pc_benchmark.c) |
-
----
 
 ## Vision — Where this is useful beyond MCUs
 
@@ -111,8 +94,6 @@ The `triple_pll` median filter is mathematically the same operation as the Ironc
 
 Balanced ternary is the natural numeric basis for ternary quantum computing (qutrits). The `ternary` module gives you packed 3-trit arithmetic in 5-bit containers — 9 trits fit in an `int16_t` with no waste, 18 trits in an `int32_t`. This makes it practical to simulate small qutrit systems (e.g., 3-qutrit Deutsch-Jozsa, 4-qutrit Grover) on a laptop with state vectors that fit in cache.
 
----
-
 ## Quick start
 
 ```c
@@ -144,8 +125,6 @@ q15_t stable = triple_pll_q15_update(&pll, adc_read_noisy());
 ```
 
 See `examples/` for complete working code.
-
----
 
 ## API overview
 
@@ -221,8 +200,6 @@ q15_t bitonic_q15_median9(q15_t a[9]);  /* 3x3 median for image filtering */
 
 Full API documentation: see header comments and `docs/` after running Doxygen.
 
----
-
 ## Benchmarks
 
 Benchmarks are measured, not estimated: `examples/pc/pc_benchmark.c` runs each routine against a
@@ -260,7 +237,6 @@ SDFT, integral-image Sauvola, sorting-network median, ternary dot; and (b) *FPU-
 which this harness cannot measure: on a 48 MHz Cortex-M0+ there is no `cmov`, no libm vector
 path and no hardware float, so the fixed-point code wins well beyond the numbers above. Numbers
 for MCU targets need a QEMU/oscilloscope run and are not claimed here.
----
 
 ## Building & integrating
 
@@ -303,16 +279,12 @@ The ESP32 demo runs each module on a synthetic signal and prints timing / energy
 | `MPTC_BIG_ENDIAN` | auto | Forces endianness for ternary packing |
 | `MPTC_ASSERT` | `assert` | Override for embedded (e.g., `while(1){}`) |
 
----
-
 ## References
 
 - *Universal Temporal Computation Architecture (MPTC): From Branchless Calculus to Thermodynamic Attractors and Spectral SAT-Solving* — Parashchuk K., 2026.
 - *Архитектура многофазных тернарных вычислений (MPTC): Принципы темпоральной логики, волнового параллелизма и сверхстабильной регенерации фазы* — Департамент перспективных вычислительных систем, 2026.
 - Burleson, M. et al., *Wave-pipelining: A Tutorial And Research Survey*, IEEE TVLSI, 1998.
 - Koch, C., *Biophysics of Computation*, Oxford University Press, 2004.
-
----
 
 ## Contributing
 
@@ -328,3 +300,7 @@ Pull requests are reviewed against one rule: the description must say **what pro
 ## License
 
 Apache 2.0 — see `LICENSE`. Suitable for both proprietary and open-source use.
+
+<!-- rig:footer -->
+<p align="center"><img src="docs/footer.svg" alt="MPTC — RIG-LINK" width="100%"></p>
+<!-- /rig:footer -->
